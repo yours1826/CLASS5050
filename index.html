@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三年二班 班級重要資訊佈告欄</title>
+    <!-- 引入 Tailwind CSS 進行快速響應式排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google 字體 (Noto Sans TC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 設定 Tailwind 自訂主題顏色 (溫暖大地色系) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        earth: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a18072',
+                            600: '#8c6b5d',
+                            700: '#735245',
+                            800: '#5c3e32',
+                            900: '#452b21',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 增加平滑滾動與微調背景 */
+        body {
+            background-color: #F9F6F0; /* 柔和的燕麥色背景 */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 卡片懸浮微動效 */
+        .hover-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+    </style>
+</head>
+<body class="text-gray-800 p-4 md:p-8">
+
+    <!-- 主容器，限制最大寬度以保持閱讀舒適度 -->
+    <div class="max-w-2xl mx-auto space-y-6">
+
+        <!-- 頂部標題區 (Header) -->
+        <header class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-earth-100 text-center relative overflow-hidden">
+            <!-- 裝飾用背景圖案 -->
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-300 via-orange-300 to-earth-400"></div>
+            
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-orange-50 text-orange-500 mb-4">
+                <i class="fa-solid fa-sun text-3xl"></i>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-earth-800 mb-2 tracking-wide">
+                三年二班 班級佈告欄
+            </h1>
+            <p class="text-earth-500 text-sm md:text-base font-medium">
+                親師合作，陪伴孩子快樂成長 🌱
+            </p>
+            <div class="mt-4 inline-block bg-earth-50 px-4 py-1.5 rounded-full border border-earth-200">
+                <p class="text-xs text-earth-600 font-medium" id="updateDate">
+                    <i class="fa-solid fa-clock-rotate-left mr-1"></i> 載入中...
+                </p>
+            </div>
+        </header>
+
+        <!-- 區塊 A：導師的話 -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-earth-100 hover-card">
+            <div class="flex items-center gap-3 mb-5 border-b border-earth-100 pb-4">
+                <div class="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h2 class="text-xl font-bold text-earth-800">導師的話</h2>
+            </div>
+            
+            <div class="text-earth-700 leading-relaxed space-y-4 text-sm md:text-base">
+                <p>各位親愛的家長、孩子們，大家好：</p>
+                <p>
+                    時光飛逝，這個學期已經過了一半。在上週的期中評量中，老師看到了許多孩子努力不懈的態度，無論成績如何，這份「願意嘗試、堅持到底」的精神才是最珍貴的寶藏。
+                </p>
+                <p>
+                    隨著天氣逐漸轉熱，請記得提醒孩子每天攜帶水壺，多補充水分。若有任何學習或生活上的問題，隨時歡迎透過聯絡簿或官方 Line 帳號與我聯繫，讓我們一起成為孩子最強大的後盾！
+                </p>
+                <p class="text-right font-medium text-earth-800 mt-4">
+                    導師 林老師 敬上 🌻
+                </p>
+            </div>
+        </section>
+
+        <!-- 區塊 B：本週重要事項 -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-earth-100 hover-card">
+            <div class="flex items-center gap-3 mb-5 border-b border-earth-100 pb-4">
+                <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h2 class="text-xl font-bold text-earth-800">本週重要事項</h2>
+            </div>
+            
+            <ul class="space-y-4">
+                <!-- 事項 1 -->
+                <li class="flex items-start gap-3 bg-earth-50/50 p-4 rounded-2xl border border-earth-100/50">
+                    <i class="fa-solid fa-circle-check text-orange-400 mt-1 text-lg"></i>
+                    <div>
+                        <h3 class="font-bold text-earth-800">繳交「校外教學同意書」與費用</h3>
+                        <p class="text-sm text-earth-600 mt-1">請於本週三 (6/17) 前將回條連同費用交給副班長，以便統計保險人數。</p>
+                    </div>
+                </li>
+                <!-- 事項 2 -->
+                <li class="flex items-start gap-3 bg-earth-50/50 p-4 rounded-2xl border border-earth-100/50">
+                    <i class="fa-solid fa-circle-check text-orange-400 mt-1 text-lg"></i>
+                    <div>
+                        <h3 class="font-bold text-earth-800">全校流感疫苗接種</h3>
+                        <p class="text-sm text-earth-600 mt-1">本週五 (6/19) 上午進行，當天請讓孩子穿著<span class="font-bold text-orange-600">寬鬆短袖運動服</span>，以方便施打。</p>
+                    </div>
+                </li>
+                <!-- 事項 3 -->
+                <li class="flex items-start gap-3 bg-earth-50/50 p-4 rounded-2xl border border-earth-100/50">
+                    <i class="fa-solid fa-circle-check text-orange-400 mt-1 text-lg"></i>
+                    <div>
+                        <h3 class="font-bold text-earth-800">美勞課攜帶物品</h3>
+                        <p class="text-sm text-earth-600 mt-1">請準備：剪刀、膠水、水彩筆以及三張收集到的乾燥樹葉。</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 區塊 C：學校重要連結 -->
+        <section class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-earth-100 hover-card">
+            <div class="flex items-center gap-3 mb-5 border-b border-earth-100 pb-4">
+                <div class="w-10 h-10 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <h2 class="text-xl font-bold text-earth-800">學校重要連結</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 連結按鈕 1 -->
+                <a href="#" class="flex items-center gap-3 p-4 rounded-2xl bg-white border-2 border-earth-100 hover:border-orange-300 hover:bg-orange-50 transition-colors group">
+                    <div class="w-8 h-8 rounded-full bg-earth-100 text-earth-600 flex items-center justify-center group-hover:bg-white group-hover:text-orange-500 transition-colors">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <span class="font-medium text-earth-700 group-hover:text-orange-700">學校官方網站</span>
+                </a>
+                
+                <!-- 連結按鈕 2 -->
+                <a href="#" class="flex items-center gap-3 p-4 rounded-2xl bg-white border-2 border-earth-100 hover:border-orange-300 hover:bg-orange-50 transition-colors group">
+                    <div class="w-8 h-8 rounded-full bg-earth-100 text-earth-600 flex items-center justify-center group-hover:bg-white group-hover:text-orange-500 transition-colors">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span class="font-medium text-earth-700 group-hover:text-orange-700">本月營養午餐菜單</span>
+                </a>
+
+                <!-- 連結按鈕 3 -->
+                <a href="#" class="flex items-center gap-3 p-4 rounded-2xl bg-white border-2 border-earth-100 hover:border-orange-300 hover:bg-orange-50 transition-colors group">
+                    <div class="w-8 h-8 rounded-full bg-earth-100 text-earth-600 flex items-center justify-center group-hover:bg-white group-hover:text-orange-500 transition-colors">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <span class="font-medium text-earth-700 group-hover:text-orange-700">學生學業成績查詢</span>
+                </a>
+
+                <!-- 連結按鈕 4 -->
+                <a href="#" class="flex items-center gap-3 p-4 rounded-2xl bg-white border-2 border-earth-100 hover:border-orange-300 hover:bg-orange-50 transition-colors group">
+                    <div class="w-8 h-8 rounded-full bg-earth-100 text-earth-600 flex items-center justify-center group-hover:bg-white group-hover:text-orange-500 transition-colors">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <span class="font-medium text-earth-700 group-hover:text-orange-700">線上請假/通報表單</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="text-center pb-8 pt-4">
+            <p class="text-sm text-earth-500">© 2026 三年二班 專屬佈告欄</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // 自動更新頂部標題區的日期為今天的日期
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateElement = document.getElementById('updateDate');
+            const today = new Date();
+            
+            const year = today.getFullYear();
+            const month = today.getMonth() + 1; // 月份從 0 開始
+            const day = today.getDate();
+            
+            // 星期轉換
+            const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+            const weekDay = weekDays[today.getDay()];
+
+            dateElement.innerHTML = `<i class="fa-solid fa-clock-rotate-left mr-1"></i> 最新更新：${year}年${month}月${day}日 (星期${weekDay})`;
+        });
+    </script>
+</body>
+</html>
